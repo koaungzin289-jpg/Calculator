@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --background-color: #d1f0dece;
+  --primary-color: #0a235a;
+  --pink: pink;
+  --light: white;
+  --cyan: #c4fdfd;
+  --border-radius: 10px;
+}
+body {
+  font-family: "Roboto", sans-serif;
+  font-size: 18px;
+  background-color: var(--background-color);
+}
+.container {
+  background-color: var(--primary-color);
+  max-width: 360px;
+  margin: 200px auto;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: var(--border-radius);
+  row-gap: 7px;
+}
+.display {
+  background-color: var(--light);
+  font-size: 30px;
+  font-weight: 600;
+  text-align: end;
+  padding: 20px 10px;
+  border-radius: var(--border-radius);
+}
+.btn-group {
+  display: flex;
+  gap: 7px;
+}
+.btn-group button {
+  flex: 1;
+  padding: 10px;
+  border-radius: var(--border-radius);
+  border: none;
+}
+.clear {
+  font-size: 18px;
+  font-weight: 500;
+  background-color: var(--pink);
+}
+.backspace {
+  font-size: 18px;
+  font-weight: 800;
+}
+.number-group {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  gap: 7px;
+}
+.number-group button {
+  border: 0;
+  padding: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  border-radius: var(--border-radius);
+}
+.operator {
+  background-color: var(--cyan);
+}
+button:hover {
+  cursor: pointer;
+  filter: brightness(90%);
+}
