@@ -17,11 +17,18 @@ body {
   font-size: 18px;
   background-color: var(--background-color);
 }
+.main-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .container {
   background-color: var(--primary-color);
-  max-width: 350px;
-  margin: 100px auto;
   display: flex;
+  width: 100%;
+  max-width: 300px;
   flex-direction: column;
   padding: 20px;
   border-radius: var(--border-radius);
@@ -69,7 +76,10 @@ body {
 .operator {
   background-color: var(--cyan);
 }
+button {
+  transition: all 0.5s ease;
+}
 button:hover {
   cursor: pointer;
-  filter: brightness(90%);
+  filter: brightness(80%);
 }

@@ -34,16 +34,37 @@ const backspace = document.querySelector(".backspace");
 
 let firstNumber;
 let operator;
+let secondNumber;
 let shouldResetDisplay = false;
 numbers.forEach((number) =>
   number.addEventListener("click", () => {
     let clickNumber = number.textContent;
-    if (display.textContent === "0") {
-      display.textContent = "";
+    if (clickNumber === ".") {
+      if (shouldResetDisplay) {
+        if (secondNumber === undefined) {
+          secondNumber = "0";
+        } else {
+          if (secondNumber.includes(".")) {
+            return;
+          }
+        }
+      } else {
+        if (display.textContent.includes(".")) {
+          return;
+        }
+      }
+    } else {
+      if (display.textContent === "0") {
+        display.textContent = "";
+      }
     }
+
     if (shouldResetDisplay) {
-      display.textContent = "";
-      shouldResetDisplay = false;
+      if (secondNumber === undefined) {
+        secondNumber = clickNumber;
+      } else {
+        secondNumber += clickNumber;
+      }
     }
     display.textContent += clickNumber;
   }),
@@ -53,36 +74,58 @@ operators.forEach((opera) =>
   opera.addEventListener("click", () => {
     operator = opera.dataset.operator;
     firstNumber = Number(display.textContent);
+    display.textContent = firstNumber + operator;
     shouldResetDisplay = true;
   }),
 );
 
 equal.addEventListener("click", () => {
-  if (firstNumber === undefined || shouldResetDisplay) {
+  if (
+    firstNumber === undefined ||
+    secondNumber === undefined ||
+    operator === undefined
+  ) {
     return;
   }
-  let secondNumber = Number(display.textContent);
-  let result = operate(operator, firstNumber, secondNumber);
+  let second = Number(secondNumber);
+  let result = operate(operator, firstNumber, second);
   display.textContent = result;
   firstNumber = undefined;
   operator = undefined;
-  shouldResetDisplay = true;
+  secondNumber = undefined;
+  shouldResetDisplay = false;
 });
 
 clear.addEventListener("click", () => {
   firstNumber = undefined;
   operator = undefined;
+  secondNumber = undefined;
   display.textContent = 0;
+  shouldResetDisplay = false;
 });
 
 backspace.addEventListener("click", () => {
   if (display.textContent === "0") {
     return;
   }
-  let currentNumber = display.textContent;
-  let updateNumber = currentNumber.slice(0, -1);
-  if (updateNumber.length < 1) {
-    updateNumber = 0;
+  if (secondNumber) {
+    secondNumber = secondNumber.slice(0, -1);
   }
-  display.textContent = updateNumber;
+  let currentDisplay = display.textContent;
+  if (
+    currentDisplay.slice(-1) === "+" ||
+    currentDisplay.slice(-1) === "-" ||
+    currentDisplay.slice(-1) === "*" ||
+    currentDisplay.slice(-1) === "/"
+  ) {
+    operator = undefined;
+    firstNumber = Number(display.textContent);
+    secondNumber = undefined;
+    shouldResetDisplay = false;
+  }
+  let updateDisplay = currentDisplay.slice(0, -1);
+  if (updateDisplay.length < 1) {
+    updateDisplay = 0;
+  }
+  display.textContent = updateDisplay;
 });
