@@ -29,6 +29,8 @@ const numbers = document.querySelectorAll(".number");
 const operators = document.querySelectorAll(".operator");
 const equal = document.querySelector(".equal");
 const display = document.querySelector(".display");
+const clear = document.querySelector(".clear");
+const backspace = document.querySelector(".backspace");
 
 let firstNumber;
 let operator;
@@ -65,4 +67,22 @@ equal.addEventListener("click", () => {
   firstNumber = undefined;
   operator = undefined;
   shouldResetDisplay = true;
+});
+
+clear.addEventListener("click", () => {
+  firstNumber = undefined;
+  operator = undefined;
+  display.textContent = 0;
+});
+
+backspace.addEventListener("click", () => {
+  if (display.textContent === "0") {
+    return;
+  }
+  let currentNumber = display.textContent;
+  let updateNumber = currentNumber.slice(0, -1);
+  if (updateNumber.length < 1) {
+    updateNumber = 0;
+  }
+  display.textContent = updateNumber;
 });
