@@ -43,6 +43,7 @@ numbers.forEach((number) =>
       if (shouldResetDisplay) {
         if (secondNumber === undefined) {
           secondNumber = "0";
+          display.textContent += secondNumber;
         } else {
           if (secondNumber.includes(".")) {
             return;
@@ -72,9 +73,18 @@ numbers.forEach((number) =>
 
 operators.forEach((opera) =>
   opera.addEventListener("click", () => {
+    if (shouldResetDisplay) {
+      firstNumber = secondNumber
+        ? operate(operator, firstNumber, Number(secondNumber))
+        : Number(display.textContent.slice(0, -1));
+    } else {
+      firstNumber = secondNumber
+        ? operate(operator, firstNumber, Number(secondNumber))
+        : Number(display.textContent);
+    }
     operator = opera.dataset.operator;
-    firstNumber = Number(display.textContent);
-    display.textContent = firstNumber + operator;
+    display.textContent = firstNumber + opera.textContent;
+    secondNumber = undefined;
     shouldResetDisplay = true;
   }),
 );
@@ -89,7 +99,7 @@ equal.addEventListener("click", () => {
   }
   let second = Number(secondNumber);
   let result = operate(operator, firstNumber, second);
-  display.textContent = result;
+  display.textContent = Number.isInteger(result) ? result : result.toFixed(5);
   firstNumber = undefined;
   operator = undefined;
   secondNumber = undefined;
