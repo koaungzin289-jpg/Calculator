@@ -99,7 +99,7 @@ equal.addEventListener("click", () => {
   }
   let second = Number(secondNumber);
   let result = operate(operator, firstNumber, second);
-  display.textContent = Number.isInteger(result) ? result : result.toFixed(5);
+  display.textContent = Number.isInteger(result) ? result : Number(result.toFixed(5));
   firstNumber = undefined;
   operator = undefined;
   secondNumber = undefined;
